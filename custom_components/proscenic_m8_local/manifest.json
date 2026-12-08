@@ -1,0 +1,16 @@
+{
+  "domain": "proscenic_m8_local",
+  "name": "Proscenic M8 Pro (Local)",
+  "codeowners": [
+    "@JedRoughley"
+  ],
+  "config_flow": true,
+  "documentation": "https://github.com/JedRoughley/proscenic-m8-local",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/JedRoughley/proscenic-m8-local/issues",
+  "requirements": [
+    "tinytuya>=1.12.0"
+  ],
+  "version": "0.1.0"
+}

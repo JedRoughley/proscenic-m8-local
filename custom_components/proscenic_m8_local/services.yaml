@@ -1,0 +1,26 @@
+clean_rooms:
+  target:
+    entity:
+      integration: proscenic_m8_local
+      domain: vacuum
+  fields:
+    rooms:
+      required: true
+      example: '["Kitchen", "Hall"]'
+      selector:
+        object:
+    map_id:
+      required: false
+      advanced: true
+      selector:
+        number:
+          min: -1
+          max: 9999999999
+          mode: box
+    dps:
+      required: false
+      advanced: true
+      default: "102"
+      selector:
+        select:
+          options: ["102", "107", "127"]

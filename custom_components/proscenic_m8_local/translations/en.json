@@ -1,0 +1,137 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up a Proscenic M8 Pro",
+        "description": "Choose how to find your vacuum's local key.",
+        "menu_options": {
+          "cloud": "Log in with the Proscenic app account",
+          "manual": "Enter device ID and local key manually"
+        }
+      },
+      "cloud": {
+        "title": "Proscenic Cloud Login",
+        "description": "Enter your {app_name} app login to find your vacuum and read its local key. The login is only used during setup and isn't stored.",
+        "data": {
+          "email": "Email",
+          "password": "Password",
+          "region": "Region"
+        }
+      },
+      "select_device": {
+        "title": "Select Device",
+        "description": "Select your Proscenic vacuum from the list of discovered devices.",
+        "data": {
+          "device_id": "Device"
+        }
+      },
+      "device": {
+        "title": "Connection settings",
+        "description": "Confirm the connection settings for {device_name}. Tuya devices found on your network are listed under IP Address; you can also type an address, for example from your router's list of connected devices.",
+        "data": {
+          "host": "IP Address",
+          "name": "Name",
+          "protocol_version": "Protocol Version"
+        }
+      },
+      "manual": {
+        "title": "Manual Configuration",
+        "description": "Enter your vacuum's connection details. Tuya devices found on your network are listed under IP Address together with their device ID. You can get the local key with the tinytuya wizard.",
+        "data": {
+          "host": "IP Address",
+          "mac": "MAC address (optional, for discovery validation)",
+          "device_id": "Device ID",
+          "local_key": "Local Key",
+          "name": "Name",
+          "protocol_version": "Protocol Version"
+        }
+      },
+      "reconfigure": {
+        "title": "Update device connection",
+        "description": "Update LAN settings for {device_name}. Device ID (unchanged): {device_id}. Tuya devices found on your network are listed under IP Address.",
+        "data": {
+          "host": "IP Address",
+          "mac": "MAC address (optional)",
+          "local_key": "Local Key",
+          "name": "Name",
+          "protocol_version": "Protocol Version"
+        }
+      }
+    },
+    "progress": {
+      "scan": "Scanning your network for Tuya devices. This takes up to 12 seconds."
+    },
+    "error": {
+      "invalid_auth": "Invalid email or password",
+      "cannot_connect": "Unable to connect. Please check the connection details and ensure the device is online.",
+      "no_devices": "No devices found in your Proscenic account",
+      "unknown": "An unexpected error occurred"
+    },
+    "abort": {
+      "already_configured": "This device is already configured",
+      "device_not_found": "Device not found",
+      "reconfigure_successful": "Settings were updated successfully"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Refresh rooms and areas",
+        "description": "Logs in to your Proscenic account once to read the vacuum's latest room and area list (the vacuum only sends areas to the cloud). Your login isn't stored. Open the map in the Proscenic app first if you've just changed rooms or areas.",
+        "data": {
+          "email": "Email",
+          "password": "Password",
+          "region": "Region"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Wrong email or password",
+      "cannot_connect": "Couldn't reach the Proscenic cloud",
+      "unknown": "Unexpected error, see the log"
+    },
+    "abort": {
+      "refreshed": "Updated. Rooms: {rooms}. Areas: {areas}.",
+      "no_room_list": "The cloud had no recent room list. Open the map in the Proscenic app, then try again."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "clean_time": {
+        "name": "Clean time"
+      },
+      "clean_area": {
+        "name": "Clean area"
+      },
+      "total_cleans": {
+        "name": "Total cleans"
+      },
+      "total_area": {
+        "name": "Total area cleaned"
+      },
+      "total_time": {
+        "name": "Total cleaning time"
+      }
+    }
+  },
+  "services": {
+    "clean_rooms": {
+      "name": "Clean rooms or areas",
+      "description": "Clean only the given rooms, or only the given areas, as named in the Proscenic app. Rooms and areas can't be mixed in one clean.",
+      "fields": {
+        "rooms": {
+          "name": "Rooms or areas",
+          "description": "Names (or ids) of rooms, or of areas drawn in the app. See the vacuum's rooms and areas attributes."
+        },
+        "map_id": {
+          "name": "Map id",
+          "description": "Advanced: override the map id. Defaults to the one the vacuum reported."
+        },
+        "dps": {
+          "name": "Data point",
+          "description": "Advanced: the data point the command is sent on. Leave at 102 for the M8 Pro."
+        }
+      }
+    }
+  }
+}

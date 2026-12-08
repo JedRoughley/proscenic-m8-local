@@ -1,0 +1,26 @@
+{
+  "entity": {
+    "sensor": {
+      "clean_time": {
+        "default": "mdi:timer-outline"
+      },
+      "clean_area": {
+        "default": "mdi:texture-box"
+      },
+      "total_cleans": {
+        "default": "mdi:counter"
+      },
+      "total_area": {
+        "default": "mdi:texture-box"
+      },
+      "total_time": {
+        "default": "mdi:timer-sand-complete"
+      }
+    }
+  },
+  "services": {
+    "clean_rooms": {
+      "service": "mdi:floor-plan"
+    }
+  }
+}
